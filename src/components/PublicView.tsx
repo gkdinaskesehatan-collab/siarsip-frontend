@@ -183,7 +183,7 @@ export default function PublicView({ documents, categories, years, onSelectDocum
       <footer className="border-t border-green-100 bg-brand-950 text-green-200 py-6 mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs">
           <p className="font-semibold text-green-100">SI-DHAKSI — Dinas Kesehatan Kabupaten Gunungkidul</p>
-          <p className="mt-1 text-green-400">Sistem Informasi Dokumen &amp; Arsip Kesehatan Internal</p>
+          <p className="mt-1 text-green-400">Sistem Informasi Dokumen &amp; Arsip Kesehatan</p>
           <p className="mt-3 text-[11px] text-green-500">
             &copy; {new Date().getFullYear()} Dinas Kesehatan Kabupaten Gunungkidul
           </p>
