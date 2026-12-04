@@ -18,6 +18,7 @@ interface DocumentModalProps {
     onProgress?: (progress: number) => void,
   ) => void | Promise<void>
   onClose: () => void
+  puskesmasUpload?: boolean
 }
 
 function FileDropZone({
@@ -193,6 +194,7 @@ export default function DocumentModal({
   units,
   onSave,
   onClose,
+  puskesmasUpload = false,
 }: DocumentModalProps) {
   const isEdit = mode === "edit"
   const currentYear = new Date().getFullYear()
@@ -307,7 +309,7 @@ export default function DocumentModal({
         {/* Modal header */}
         <div className="sticky top-0 z-10 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between rounded-t-2xl">
           <h2 className="font-display font-700 text-[#0f2318] text-lg">
-            {isEdit ? "Edit Dokumen" : "Tambah Dokumen Baru"}
+            {isEdit ? "Edit Dokumen" : puskesmasUpload ? "Tambah Dokumen Puskesmas" : "Tambah Dokumen Baru"}
           </h2>
           <button
             onClick={handleClose}
@@ -466,7 +468,7 @@ export default function DocumentModal({
 
           {/* File uploader */}
           {user &&
-            ["administrator", "super_admin", "pengelola_arsip", "admin_bidang"].includes(
+            ["administrator", "super_admin", "pengelola_arsip", "admin_bidang", "pengelola_puskesmas"].includes(
               user.role,
             ) && (
             <div>

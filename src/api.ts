@@ -552,9 +552,34 @@ function buildForm(data: DocumentFormData): FormData {
 export async function fetchDocuments(
   onWaking?: () => void,
 ): Promise<Document[]> {
-  const rows = await request<ApiDocument[]>("/documents", {}, onWaking)
+  const rows = await request<ApiDocument[]>("/dinkes/documents", {}, onWaking)
 
   return rows.map(toDocument)
+}
+
+export async function fetchPuskesmas(): Promise<OrganizationalUnit[]> {
+  return request<OrganizationalUnit[]>("/puskesmas")
+}
+
+export async function fetchPuskesmasDocuments(slug: string): Promise<Document[]> {
+  const rows = await request<ApiDocument[]>(
+    `/puskesmas/${encodeURIComponent(slug)}/documents`,
+  )
+  return rows.map(toDocument)
+}
+
+export async function createPuskesmasDocument(
+  slug: string,
+  data: DocumentFormData,
+  onProgress?: (progress: number) => void,
+): Promise<Document> {
+  if (!data.file) throw new Error("Berkas wajib dipilih.")
+  const row = await uploadRequest<ApiDocument>(
+    `/puskesmas/${encodeURIComponent(slug)}/documents`,
+    buildForm(data),
+    onProgress,
+  )
+  return toDocument(row)
 }
 
 export async function createDocument(

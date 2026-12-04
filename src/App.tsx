@@ -24,6 +24,7 @@ import AdminView from "./components/AdminView"
 import AccountSettingsView from "./components/AccountSettingsView"
 import UserManagementView from "./components/UserManagementView"
 import VerifyDocumentView from "./components/VerifyDocumentView"
+import PuskesmasArchiveView from "./components/PuskesmasArchiveView"
 
 export default function App() {
   const [documents, setDocuments] = useState<Document[]>([])
@@ -93,7 +94,9 @@ export default function App() {
   }
 
   const handleSelectDocument = (doc: Document) => {
-    setReturnView(view === "internal" ? "internal" : "public")
+    setReturnView(
+      view === "internal" ? "internal" : view === "puskesmas" ? "puskesmas" : "public",
+    )
     setSelectedDoc(doc)
     setView("detail")
   }
@@ -245,7 +248,7 @@ export default function App() {
       <Header
         isAdmin={isAdmin}
         user={currentUser}
-        currentView={view}
+        currentView={view === "detail" ? returnView : view}
         onNavigate={handleNavigate}
         onLogout={handleLogout}
       />
@@ -279,14 +282,22 @@ export default function App() {
           internalPortal
         />
       )}
+      {view === "puskesmas" && (
+        <PuskesmasArchiveView
+          user={currentUser}
+          categories={categories}
+          onSelectDocument={handleSelectDocument}
+          internalPortal={isAdmin}
+        />
+      )}
 
       {view === "detail" && selectedDoc && (
         <DocumentDetail
           document={selectedDoc}
           canUploadVersion={
             !!currentUser &&
-            ["administrator", "super_admin", "pengelola_arsip", "admin_bidang"].includes(currentUser.role) &&
-            (!["pengelola_arsip", "admin_bidang"].includes(currentUser.role) ||
+            ["administrator", "super_admin", "pengelola_arsip", "admin_bidang", "pengelola_puskesmas"].includes(currentUser.role) &&
+            (!["pengelola_arsip", "admin_bidang", "pengelola_puskesmas"].includes(currentUser.role) ||
               (selectedDoc.organizationalUnitId !== null &&
                 currentUser.organizational_unit_id === selectedDoc.organizationalUnitId))
           }
@@ -301,7 +312,7 @@ export default function App() {
           documents={documents}
           categories={categories}
           user={currentUser}
-          units={units}
+          units={units.filter((unit) => unit.unit_type === "DINAS")}
           onAdd={handleAddDocument}
           onUpdate={handleUpdateDocument}
           onDelete={handleDeleteDocument}

@@ -21,6 +21,8 @@ export default function Header({
       ? "Administrator"
       : user?.role === "pengelola_arsip" || user?.role === "admin_bidang"
         ? "Pengelola Arsip"
+        : user?.role === "pengelola_puskesmas"
+          ? "Pengelola Puskesmas"
         : "Pegawai Unit"
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-green-100 shadow-sm">
@@ -61,16 +63,6 @@ export default function Header({
                   Dashboard
                 </button>
                 <button
-                  onClick={() => onNavigate("public")}
-                  className={`hidden sm:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors ${
-                    currentView === "public" || currentView === "detail"
-                      ? "bg-brand-100 text-brand-800"
-                      : "text-brand-700 hover:bg-brand-50"
-                  }`}
-                >
-                  Katalog Publik
-                </button>
-                <button
                   onClick={() => onNavigate("internal")}
                   className={`hidden md:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors ${
                     currentView === "internal"
@@ -78,7 +70,17 @@ export default function Header({
                       : "text-brand-700 hover:bg-brand-50"
                   }`}
                 >
-                  Ruang Internal
+                  Arsip Dinkes
+                </button>
+                <button
+                  onClick={() => onNavigate("puskesmas")}
+                  className={`hidden md:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors ${
+                    currentView === "puskesmas"
+                      ? "bg-brand-100 text-brand-800"
+                      : "text-brand-700 hover:bg-brand-50"
+                  }`}
+                >
+                  Arsip Puskesmas
                 </button>
                 <button
                   onClick={() => onNavigate("verify")}
@@ -133,9 +135,23 @@ export default function Header({
                 </button>
                 <button
                   onClick={() => onNavigate("public")}
-                  className={`hidden sm:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors text-brand-700 hover:bg-brand-50`}
+                  className={`hidden sm:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors ${
+                    currentView === "public" || currentView === "detail"
+                      ? "bg-brand-100 text-brand-800"
+                      : "text-brand-700 hover:bg-brand-50"
+                  }`}
                 >
-                  Katalog
+                  Arsip Dinkes
+                </button>
+                <button
+                  onClick={() => onNavigate("puskesmas")}
+                  className={`hidden sm:block whitespace-nowrap text-[13px] font-medium px-2.5 py-1.5 rounded-md transition-colors ${
+                    currentView === "puskesmas"
+                      ? "bg-brand-100 text-brand-800"
+                      : "text-brand-700 hover:bg-brand-50"
+                  }`}
+                >
+                  Arsip Puskesmas
                 </button>
                 <button
                   onClick={() => onNavigate("login")}
@@ -203,20 +219,20 @@ export default function Header({
                 Dashboard
               </button>
               <button
-                onClick={() => onNavigate("public")}
-                className={`shrink-0 whitespace-nowrap text-[13px] font-medium px-3 py-2 rounded-md ${
-                  currentView === "public" || currentView === "detail" ? "bg-brand-100 text-brand-800" : "text-brand-700"
-                }`}
-              >
-                Katalog
-              </button>
-              <button
                 onClick={() => onNavigate("internal")}
                 className={`shrink-0 whitespace-nowrap text-[13px] font-medium px-3 py-2 rounded-md ${
                   currentView === "internal" ? "bg-brand-100 text-brand-800" : "text-brand-700"
                 }`}
               >
-                Ruang Internal
+                Arsip Dinkes
+              </button>
+              <button
+                onClick={() => onNavigate("puskesmas")}
+                className={`shrink-0 whitespace-nowrap text-[13px] font-medium px-3 py-2 rounded-md ${
+                  currentView === "puskesmas" ? "bg-brand-100 text-brand-800" : "text-brand-700"
+                }`}
+              >
+                Arsip Puskesmas
               </button>
               <button
                 onClick={() => onNavigate("verify")}
@@ -261,7 +277,15 @@ export default function Header({
                   currentView === "public" || currentView === "detail" ? "bg-brand-100 text-brand-800" : "text-brand-700 hover:bg-brand-50"
                 }`}
               >
-                Katalog
+                Arsip Dinkes
+              </button>
+              <button
+                onClick={() => onNavigate("puskesmas")}
+                className={`shrink-0 whitespace-nowrap text-center text-[13px] font-semibold px-3 py-2 rounded-md ${
+                  currentView === "puskesmas" ? "bg-brand-100 text-brand-800" : "text-brand-700 hover:bg-brand-50"
+                }`}
+              >
+                Arsip Puskesmas
               </button>
             </>
           )}

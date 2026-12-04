@@ -49,6 +49,7 @@ export type UserRole =
   | "super_admin"
   | "admin_bidang"
   | "viewer"
+  | "pengelola_puskesmas"
 
 export type DocumentVisibility = "public" | "internal" | "secret"
 
@@ -69,6 +70,9 @@ export interface UserAccount {
 export interface OrganizationalUnit {
   id: number
   name: string
+  unit_type: "DINAS" | "PUSKESMAS"
+  slug: string
+  kapanewon: string | null
 }
 
 export interface ActivityEntry {
@@ -96,3 +100,4 @@ export type View =
   | "account"
   | "users"
   | "verify"
+  | "puskesmas"

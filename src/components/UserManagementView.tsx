@@ -14,7 +14,9 @@ import type { OrganizationalUnit, UserAccount, UserRole } from "../types"
 
 const roles: { value: UserRole; label: string }[] = [
   { value: "administrator", label: "Administrator" },
+  { value: "super_admin", label: "Super Admin" },
   { value: "pengelola_arsip", label: "Pengelola Arsip" },
+  { value: "pengelola_puskesmas", label: "Pengelola Puskesmas" },
   { value: "pegawai_unit", label: "Pegawai Unit" },
 ]
 
