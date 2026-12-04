@@ -16,6 +16,7 @@ interface PublicViewProps {
   years: number[]; // tahun dari dokumen yang ada (otomatis bertambah)
   onSelectDocument: (doc: Document) => void;
   internalPortal?: boolean;
+  hideHeader?: boolean;
 }
 
 function DocumentCard({ doc, onSelect }: { doc: Document; onSelect: () => void }) {
@@ -61,7 +62,14 @@ function DocumentCard({ doc, onSelect }: { doc: Document; onSelect: () => void }
 const FILTER_INPUT =
   'w-full px-3 py-2 pr-8 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 bg-white text-slate-700';
 
-export default function PublicView({ documents, categories, years, onSelectDocument, internalPortal = false }: PublicViewProps) {
+export default function PublicView({
+  documents,
+  categories,
+  years,
+  onSelectDocument,
+  internalPortal = false,
+  hideHeader = false,
+}: PublicViewProps) {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [yearFilter, setYearFilter] = useState('');
@@ -86,24 +94,25 @@ export default function PublicView({ documents, categories, years, onSelectDocum
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero banner */}
-      <div className="bg-gradient-to-br from-[#185e48] to-[#2b9272] text-white py-10 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-start gap-3">
-            <div className="w-1 h-10 bg-white/40 rounded-full flex-shrink-0 mt-1"></div>
-            <div>
-              <h1 className="font-display font-700 text-2xl sm:text-3xl tracking-tight">
-                {internalPortal ? 'Ruang Kerja Dokumen Internal' : 'Sistem Informasi Dokumen & Arsip Kesehatan'}
-              </h1>
-              <p className="text-green-100 text-sm sm:text-base mt-1 max-w-xl">
-                {internalPortal
-                  ? 'Dokumen sesuai hak akses akun dan unit kerja Anda.'
-                  : 'Portal resmi Dinas Kesehatan Kabupaten Gunungkidul untuk mencari dokumen publik.'}
-              </p>
+      {!hideHeader && (
+        <div className="bg-gradient-to-br from-[#185e48] to-[#2b9272] text-white py-10 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-start gap-3">
+              <div className="w-1 h-10 bg-white/40 rounded-full flex-shrink-0 mt-1"></div>
+              <div>
+                <h1 className="font-display font-700 text-2xl sm:text-3xl tracking-tight">
+                  {internalPortal ? 'Ruang Kerja Dokumen Internal' : 'Sistem Informasi Dokumen & Arsip Kesehatan'}
+                </h1>
+                <p className="text-green-100 text-sm sm:text-base mt-1 max-w-xl">
+                  {internalPortal
+                    ? 'Dokumen sesuai hak akses akun dan unit kerja Anda.'
+                    : 'Portal resmi Dinas Kesehatan Kabupaten Gunungkidul untuk mencari dokumen publik.'}
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Filter bar */}
       <div className="sticky top-[64px] sm:top-[72px] z-30 bg-white border-b border-green-100 shadow-sm">

@@ -37,6 +37,8 @@ function UserForm({
 
   onSaved: () => Promise<void>
 }) {
+  const dinasUnits = units.filter((unit) => unit.unit_type === "DINAS")
+  const puskesmasUnits = units.filter((unit) => unit.unit_type === "PUSKESMAS")
   const [name, setName] = useState(user?.name ?? "")
 
   const [nip, setNip] = useState(user?.nip ?? "")
@@ -165,11 +167,24 @@ function UserForm({
             disabled={busy}
           >
             <option value="">Pilih unit kerja</option>
-            {units.map((unit) => (
-              <option key={unit.id} value={unit.id}>
-                {unit.name}
-              </option>
-            ))}
+            {dinasUnits.length > 0 && (
+              <optgroup label="Bidang Dinkes">
+                {dinasUnits.map((unit) => (
+                  <option key={unit.id} value={unit.id}>
+                    {unit.name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {puskesmasUnits.length > 0 && (
+              <optgroup label="Puskesmas">
+                {puskesmasUnits.map((unit) => (
+                  <option key={unit.id} value={unit.id}>
+                    {unit.name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
           {units.length === 0 && (
             <p className="mt-1 text-xs text-amber-700">
@@ -409,6 +424,7 @@ export default function UserManagementView({
 
   const roleName = (role: UserRole) =>
     roles.find((item) => item.value === role)?.label ?? role
+  const dinasUnits = units.filter((unit) => unit.unit_type === "DINAS")
 
   const inputClass =
     "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
@@ -491,7 +507,7 @@ export default function UserManagementView({
             </button>
           </form>
           <div className="flex flex-wrap gap-2">
-            {units.map((unit) => (
+            {dinasUnits.map((unit) => (
               <span
                 key={unit.id}
                 className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700"
@@ -506,9 +522,9 @@ export default function UserManagementView({
                 </button>
               </span>
             ))}
-            {units.length === 0 && (
+            {dinasUnits.length === 0 && (
               <p className="text-sm text-amber-700">
-                Belum ada unit kerja. Tambahkan unit sebelum membuat pengguna.
+                Belum ada unit Dinas. Tambahkan unit sebelum mengelolanya.
               </p>
             )}
           </div>

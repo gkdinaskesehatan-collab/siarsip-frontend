@@ -140,6 +140,7 @@ export default function PuskesmasArchiveView({
             years={years}
             onSelectDocument={onSelectDocument}
             internalPortal={internalPortal}
+            hideHeader
           />
         )}
         {showUpload && user && (
